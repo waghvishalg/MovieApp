@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct ContentView: View {
     @StateObject private var listStore: TVSeriesListStore
@@ -35,10 +36,20 @@ struct ContentView: View {
                 .tabItem {
                     Label("Movies", systemImage: "film")
                 }
+                .onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        AppAnalytics.screen(screen: "MoviesTabView")
+                    }
+                }
 
             BankingView()
                 .tabItem {
                     Label("Banking", systemImage: "banknote")
+                }
+                .onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        AppAnalytics.screen(screen: "BankingTabView")
+                    }
                 }
         }
         .preferredColorScheme(.dark)

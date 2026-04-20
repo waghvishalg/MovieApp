@@ -48,6 +48,7 @@ struct TVSeriesListView: View {
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                             .onTapGesture {
+                                AppAnalytics.screen(screen: item.title)
                                 onIntent(.seriesTapped(item.imdbID))
                             }
                         }
